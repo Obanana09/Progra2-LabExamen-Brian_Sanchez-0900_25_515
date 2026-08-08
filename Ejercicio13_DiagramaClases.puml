@@ -1,0 +1,31 @@
+@startuml Ejercicio13_DiagramaClases
+
+class Persona {
+  - nombre: String
+  - edad: int
+  - dpi: String
+  + getNombre(): String
+  + getEdad(): int
+  + getDpi(): String
+}
+
+class Estudiante {
+  - carnet: String
+  - cursos: List<Curso>
+  + inscribirCurso(curso: Curso): void
+  + listarCursos(): List<Curso>
+}
+
+class Curso {
+  - codigo: String
+  - nombre: String
+  - creditos: int
+  + getCodigo(): String
+  + getNombre(): String
+  + getCreditos(): int
+}
+
+Persona <|-- Estudiante
+Estudiante "1" -- "0..*" Curso : cursa >
+
+@enduml

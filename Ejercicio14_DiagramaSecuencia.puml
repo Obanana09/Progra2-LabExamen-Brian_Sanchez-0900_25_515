@@ -1,0 +1,18 @@
+@startuml Ejercicio14_DiagramaSecuencia
+
+actor Usuario
+participant "Interfaz" as UI
+participant "ControladorEstudiante" as Controlador
+participant "ServicioEstudiante" as Servicio
+database "BaseDeDatos" as BD
+
+Usuario -> UI : Solicita informacion del estudiante
+UI -> Controlador : consultarEstudiante(carnet)
+Controlador -> Servicio : buscarEstudiante(carnet)
+Servicio -> BD : SELECT * FROM estudiante WHERE carnet = ?
+BD --> Servicio : datos del estudiante
+Servicio --> Controlador : objeto Estudiante
+Controlador --> UI : datos formateados
+UI --> Usuario : Muestra informacion del estudiante
+
+@enduml
